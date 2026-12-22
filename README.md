@@ -1,22 +1,14 @@
-# NOTES — Casio fx-CG50 Notes Browser
+# Notes for the Casio fx-CG50
 
-A read-only `.txt` notes browser add-in for the Casio fx-CG50 (Prizm) graphing calculator. Browse folders, read notes with markdown-like formatting, and search across all files — all using the calculator's built-in keys.
-
-## Repo layout
-
-```
-source/       Build environment, source code, tools, tests
-calculator/   NOTES.g3a app file, ready to copy to your calculator
-README.md     You are here
-```
+Read plain text on a Casio fx-CG50 and search across folders with **F2**. Headings and lists keep their formatting. Long lines of code can scroll sideways.
 
 ## Install
 
-1. Copy `calculator/NOTES.g3a` to the calculator's `@MainMem\` folder (via FA-124 or USB mass storage).
-2. Create a folder called `NOTES` in `\fls0\` on the calculator and put your `.txt` files in it.
-3. Launch **NOTES** from the Main Menu.
+1. Download [NOTES.g3a from release 1.1.0](https://github.com/james8464/notes-addin-casio-fx-cg50/releases/download/v1.1.0/NOTES.g3a). The source ZIP contains the build tools. The compiled add-in is a separate download.
+2. Connect the calculator in USB storage mode. Copy `NOTES.g3a` to the root of the storage drive.
+3. Create a folder named `NOTES` alongside the add-in and copy your `.txt` files into it. Eject the drive and open **NOTES** from the calculator's main menu.
 
-There is an empty `calculator/NOTES\` folder ready for you to fill with your own `.txt` files. Only `.txt` files are supported. Organise them into subfolders however you like:
+The browser starts in `NOTES`. It can read files in subfolders like these.
 
 ```
 \fls0\NOTES\Maths\Pure\integration.txt
@@ -68,4 +60,4 @@ There is an empty `calculator/NOTES\` folder ready for you to fill with your own
 ./source/compile notes
 ```
 
-Requires Docker. See `source/tools/docker/Dockerfile.notes-source` for the cross-compiler image.
+The build writes `calculator/NOTES.g3a` and requires Docker. See `source/tools/docker/Dockerfile.notes-source` for the cross-compiler image.
