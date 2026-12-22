@@ -50,7 +50,7 @@ The browser starts in `NOTES`. It can read files in subfolders like these.
 - **Search all files** (`F2` in browser): scans filenames, folder names, and file contents; results ranked by relevance (name match > content match > more hits = higher)
 - **Search history**: last query is remembered; `UP`/`DOWN` in the search box recalls past queries
 - **Long filenames**: auto-scroll marquee in the title bar
-- **File limits**: 16 KB per file, 768 displayed lines, 64 search results
+- **Viewing and search** — The viewer shows up to 16 KB or 768 wrapped lines, whichever comes first. Search reads the whole file and keeps the top 64 results. [Controls and search details](source/docs/NOTES_README.md)
 - **System file filtering**: ignores `.DS_Store`, `._*`, `.Trashes`, etc.
 - **Alphabetical sort**: folders listed before files
 

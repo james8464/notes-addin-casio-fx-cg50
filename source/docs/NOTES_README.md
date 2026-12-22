@@ -1,23 +1,6 @@
-# NOTES.g3a README
+# Reading notes on the fx-CG50
 
-## Purpose
-
-`NOTES.g3a` is a read-only notes browser for text files stored on the calculator. It deliberately does not open images.
-
-## Files
-
-- Calculator app: `calculator/NOTES.g3a`
-
-## Supported Files
-
-- Folders.
-- `.txt` files.
-
-Unsupported:
-
-- Images.
-- Rich text.
-- Editing.
+`NOTES.g3a` opens plain text files. Edit your notes on your computer and copy them back to the calculator. Images and rich text aren’t supported.
 
 ## Folder Layout
 
@@ -58,40 +41,13 @@ Text viewer:
 - `F5`: enter a new search inside the current file.
 - `F6`, `EXIT`, or `AC`: back.
 
-## Search All Text Files
+## Finding a note
 
-Press `F2` in the main browser.
+Press `F2` in the browser to search paths, filenames and the contents of every `.txt` file under `\\fls0\\NOTES\\`. Press it again to edit the previous query.
 
-Search covers:
+For example, a search for `normal` might list `normal.txt` above `notes.txt (3)`. The first file matches by name. The second contains three matches. Filename matches rank highest, followed by folder names. Earlier and repeated hits in the text improve a file’s rank.
 
-- folder names in the path,
-- file names,
-- contents of every `.txt` file in every folder under `\\fls0\\NOTES\\`.
-
-The last search query is kept. Pressing `F2` again pre-fills the previous query, so it can be edited or rerun without retyping.
-
-Result labels show the file name. If the search term appears more than once in the file contents, the hit count is shown in brackets.
-
-Example search:
-
-```text
-normal
-```
-
-Possible result:
-
-```text
-normal.txt
-notes.txt (3)
-```
-
-Search results are ranked:
-
-- file-name matches first,
-- path/folder matches next,
-- content matches add relevance even when the file name/path also matches,
-- repeated content matches rank higher,
-- earlier content matches rank higher.
+Search reads past the viewer’s limit of 16 KB or 768 displayed lines. If you find a file but can’t see the match, split it into shorter notes on your computer.
 
 Search result controls:
 
@@ -145,25 +101,11 @@ The folder browser ignores calculator/macOS system files such as `.DS_Store`, `.
 
 ## Search Algorithm
 
-The search uses Knuth-Morris-Pratt string matching:
+A match can start at the end of one 16 KB chunk and finish in the next. Knuth–Morris–Pratt (KMP) keeps track of how much of the query has matched, so the search can continue without reading the previous chunk again.
 
-- query preprocessing: `O(m)`,
-- each searched string/file stream: `O(n)`,
-- whole search: `O(total path characters + total text bytes + m)`.
+The browser lowercases the query and builds its prefix table once. For a query of length `m`, this takes `O(m)` time. Matching takes `O(n)` time across `n` path characters and text bytes.
 
-Why KMP:
-
-- It has linear worst-case time.
-- It does not re-check already matched characters after mismatch.
-- It can stream through files chunk by chunk while preserving match state across chunk boundaries.
-
-Practical speed choices:
-
-- The query is normalised to lower-case once.
-- File name/path and file contents both contribute to ranking.
-- File content is read in 16 KB chunks.
-- Content scanning records the first matching line and counts repeated matches up to a small cap for ranking.
-- The full notes tree is still scanned so the best 64 ranked results are kept.
+For each file, the search records the first matching line and caps the contribution of repeated hits to the score. It keeps scanning after finding 64 results because a later file can outrank an earlier one.
 
 References:
 
