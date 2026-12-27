@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prepare notes for the Casio fx-CG50</title>
+    <meta
+      name="description"
+      content="Check symbols, preview pages and split revision notes into small text files for NOTES on the fx-CG50. Works offline."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="pack.js"></script>
+    <script defer src="editor.js"></script>
+  </head>
+  <body>
+    <header>
+      <b>NOTES <span>/ fx-CG50</span></b
+      ><a href="https://github.com/james8464/notes-addin-casio-fx-cg50">Install the add-in ↗</a>
+    </header>
+    <main>
+      <h1>Prepare your notes</h1>
+      <p>
+        Check the symbols and split long notes before copying them to your calculator. Your text
+        stays in this tab.
+      </p>
+      <noscript>Enable JavaScript to prepare text files on this device.</noscript>
+      <div class="layout">
+        <section>
+          <div class="row">
+            <label for="source">Source text</label>
+            <button id="sample">Load example</button>
+            <button id="open">Open file…</button>
+            <input hidden type="file" id="file" accept=".txt,.md,text/plain,text/markdown" />
+          </div>
+          <textarea
+            id="source"
+            maxlength="250000"
+            rows="15"
+            spellcheck="false"
+            placeholder="Paste text or open a UTF-8 file."
+          ></textarea>
+          <div class="row">
+            <label for="name">File name</label
+            ><input id="name" value="search" maxlength="24" autocapitalize="off" /><span>.txt</span>
+          </div>
+          <p id="error" role="alert"></p>
+          <div id="conversion"></div>
+          <details>
+            <summary>How the text changes</summary>
+            <p>
+              The calculator uses plain ASCII. I’ve matched the add-in’s common replacements and
+              added a few more, including pi, powers and accented letters. Check the result,
+              especially for language notes. The original file stays untouched.
+            </p>
+            <p>
+              The preview estimates 32 characters per line and eight lines per page. The calculator
+              uses a variable-width font. Files stop at 16,383 bytes or 600 estimated lines to leave
+              room for wrapping. The viewer can show 768 lines. Indent code by four spaces for
+              sideways scrolling.
+            </p>
+          </details>
+        </section>
+        <section aria-label="Calculator preview and downloads">
+          <div class="row">
+            <label for="part">File</label
+            ><select id="part"></select>
+          </div>
+          <div class="screen">
+            <div class="strip"><b id="title">NOTES</b><span id="counter"></span></div>
+            <div
+              id="preview"
+              role="region"
+              aria-label="Estimated calculator page"
+              tabindex="0"
+            ></div>
+            <div class="row">
+              <button id="prev">← Previous</button>
+              <button id="next">Next →</button>
+            </div>
+          </div>
+          <p id="stats" role="status"></p>
+          <details>
+            <summary>Exact text in this file</summary>
+            <pre id="exact" tabindex="0"></pre>
+          </details>
+          <div class="downloads">
+            <button id="single">Save this file</button>
+            <button class="primary" id="all">Download NOTES.zip</button>
+          </div>
+          <p>
+            Unzip the folder, then copy the text files into <code>NOTES</code> on the calculator.
+            Check for matching file names before copying.
+          </p>
+        </section>
+      </div>
+      <footer>
+        James Durup ·
+        <a href="https://github.com/james8464/notes-addin-casio-fx-cg50/tree/main/prepare"
+          >View source</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

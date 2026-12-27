@@ -47,7 +47,7 @@ Press `F2` in the browser to search paths, filenames and the contents of every `
 
 For example, a search for `normal` might list `normal.txt` above `notes.txt (3)`. The first file matches by name. The second contains three matches. Filename matches rank highest, followed by folder names. Earlier and repeated hits in the text improve a file’s rank.
 
-Search reads past the viewer’s limit of 16 KB or 768 displayed lines. If you find a file but can’t see the match, split it into shorter notes on your computer.
+Search reads past the viewer’s limit of 16 KB or 768 displayed lines. If you find a file but can’t see the match, [split it into shorter notes](https://james8464.github.io/notes-addin-casio-fx-cg50/prepare/) on your computer. Check each numbered file before copying it to the calculator.
 
 Search result controls:
 
