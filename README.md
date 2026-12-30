@@ -1,6 +1,8 @@
 # Notes for the Casio fx-CG50
 
-Read plain text on a Casio fx-CG50 and search across folders with **F2**. Headings and lists keep their formatting. Long lines of code can scroll sideways.
+Notes lets you read plain text files on a Casio fx-CG50. You can keep a folder for each subject and still find a definition when you’ve forgotten which file it’s in.
+
+Press **F2** to search across folders. Paragraphs wrap to fit the screen. Lines of code scroll sideways so the indentation stays intact.
 
 [Prepare a note](https://james8464.github.io/notes-addin-casio-fx-cg50/prepare/) · [Install](#install) · [Controls](#controls) · [Build from source](#build-from-source)
 
@@ -8,7 +10,7 @@ Read plain text on a Casio fx-CG50 and search across folders with **F2**. Headin
 
 A search can find a word that’s too far down the file for the calculator to show. I made a [small browser tool](https://james8464.github.io/notes-addin-casio-fx-cg50/prepare/) so I can see where to split a note before copying it across.
 
-Open the binary search example, then try a UTF-8 text file of your own. Check the symbol replacements in **Exact text in this file**. For instance, `low ≤ high` becomes `low <= high`. If a character can’t be converted, the tool gives you the line number to fix. Your original file stays as it was.
+Start with the binary search example to see how the calculator handles indented code. Then try a UTF-8 file of your own. Check the symbol replacements in **Exact text in this file**. For instance, `low ≤ high` becomes `low <= high`. If a character can’t be converted, the tool gives you the line number to fix. Your original file stays as it was.
 
 Download one `.txt` file or unzip `NOTES.zip` for the whole set. A long note becomes numbered files, with breaks near headings or blank lines where possible. Check the names before copying anything over an existing folder.
 
